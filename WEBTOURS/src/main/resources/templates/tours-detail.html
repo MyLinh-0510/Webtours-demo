@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết Tour</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/tour-list.css}">
+    <link rel="stylesheet" th:href="@{/css/tour-detail.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+<body>
+<!-- Header -->
+<div th:replace="fragments/header :: header"></div>
+
+<div style="text-align: left; margin: 20px;">
+    <a th:href="@{/tours/{destination}(destination=${destination.meta})}" class="tour-button">Quay lại danh sách tour</a>
+    <a href="/contact" class="tour-button">Liên hệ tư vấn</a>
+</div>
+
+<!-- Chi tiết tour -->
+<div class="tour-detail">
+    <div class="main-tour">
+        <h1 class="tour-name" th:text="${tour.tenTour}"></h1>
+        <div class="tour-content-row">
+            <!-- Ảnh -->
+            <div class="tour-image-grid">
+                <div class="small-images">
+                    <img th:each="image, iterStat : ${tour.images}"
+                         th:if="${iterStat.index > 0 and iterStat.index <= 4}"
+                         th:src="@{/images/{img}(img=${image.imagePath})}"
+                         class="tour-img small-img"
+                         onclick="updateLargeImage(this)">
+                </div>
+                <div class="large-image">
+                    <img th:if="${tour.images.size() > 0}"
+                         th:src="@{/images/{img}(img=${tour.images[0].imagePath})}"
+                         class="tour-img large-img"
+                         id="largeImage">
+                </div>
+            </div>
+
+            <!-- Thông tin -->
+            <div class="tour-info">
+                <p class="tour-price"><strong>Giá từ:</strong> <span th:text="${tour.formattedChiPhi}"></span>/Khách</p>
+                <p class="tour-code"><strong>Mã chương trình:</strong> <span th:text="${tour.maTour}"></span></p>
+                <p class="tour-code"><strong>Ngày xuất phát:</strong> <span th:text="${tour.ngayKhoiHanh}"></span></p>
+
+                <button type="button" class="tour-button" data-bs-toggle="modal" data-bs-target="#bookingModal">Chọn ngày khởi hành</button>
+                <h4 id="calendarTitle" class="mb-0">Lịch khởi hành</h4>
+                <div class="calendar-header mb-3 d-flex justify-content-between align-items-center">
+                    <label for="monthSelector">Chọn tháng:</label>
+                    <input type="month" id="monthSelector" class="form-control w-auto">
+                </div>
+                <div id="departureCalendar" class="calendar-grid"></div>
+                <p id="selectedDateDisplay" style="display: none;">Ngày khởi hành: <span id="selectedDateText"></span></p>
+            </div>
+
+            <!-- Modal đặt tour -->
+            <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-center fw-bold w-100" id="bookingModalLabel">Đặt Tour</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="bookingForm">
+                                <div class="mb-3">
+                                    <label for="selectedDate" class="form-label text-black">Ngày khởi hành</label>
+                                    <input type="text" class="form-control" id="selectedDate" name="selectedDate" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label text-black">Họ và tên</label>
+                                    <input type="text" class="form-control" id="customerName" name="customerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerEmail" class="form-label text-black">Email</label>
+                                    <input type="email" class="form-control" id="customerEmail" name="customerEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerPhone" class="form-label text-black">Số điện thoại</label>
+                                    <input type="tel" class="form-control" id="customerPhone" name="customerPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="numberOfPeople" class="form-label text-black">Số lượng người</label>
+                                    <input type="number" class="form-control" id="numberOfPeople" name="numberOfPeople" min="1" required>
+                                </div>
+                                <button type="submit" class="tour-button">Xác nhận đặt tour</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thông tin thêm -->
+<div class="main-info">
+    <div class="tour-additional-info">
+        <h2>THÔNG TIN THÊM VỀ CHUYẾN ĐI</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="icon material-icons">location_on</span>
+                <p><strong>Điểm tham quan:</strong> <span th:text="${destination?.name ?: 'Không xác định'}"></span></p>
+            </div>
+            <div class="info-item">
+                <span class="icon material-icons">restaurant</span>
+                <p><strong>Ẩm thực:</strong> <span th:text="${detail?.amThuc ?: 'Không có dữ liệu'}"></span></p>
+            </div>
+            <div class="info-item">
+                <span class="icon material-icons">group</span>
+                <p><strong>Đối tượng thích hợp:</strong> Cặp đôi, Gia đình nhiều thế hệ, Thanh niên</p>
+            </div>
+            <div class="info-item">
+                <span class="icon material-icons">event_available</span>
+                <p><strong>Thời gian lý tưởng:</strong> Quanh năm</p>
+            </div>
+            <div class="info-item">
+                <span class="icon material-icons">flight</span>
+                <p><strong>Phương tiện:</strong> Máy bay, Xe du lịch</p>
+            </div>
+            <div class="info-item">
+                <span class="icon material-icons">card_giftcard</span>
+                <p><strong>Khuyến mãi:</strong> Đã bao gồm cả trong giá tour</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lịch trình -->
+<div class="tour-itinerary">
+    <h2>LỊCH TRÌNH CHUYẾN ĐI</h2>
+    <div class="itinerary-list">
+        <div th:if="${itineraries != null && !itineraries.isEmpty()}">
+            <div class="itinerary-item" th:each="itinerary, iterStat : ${itineraries}">
+                <div class="itinerary-icon">
+                    <i class="fas fa-circle"></i>
+                </div>
+                <div class="itinerary-content">
+                    <h3 th:text="'Ngày ' + ${iterStat.count}"></h3>
+                    <p th:text="${itinerary.description} ?: 'Không có mô tả'"></p>
+                </div>
+            </div>
+        </div>
+        <div th:if="${itineraries == null || itineraries.isEmpty()}">
+            <p class="no-itinerary">Không có lịch trình</p>
+        </div>
+    </div>
+</div>
+
+<!-- Tour liên quan -->
+<div class="related-tours">
+    <div th:if="${#lists.size(relatedTours) > 0}">
+        <h2>Tour liên quan tại <span th:text="${destination.name}"></span></h2>
+        <div class="swiper related-tours-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" th:each="relatedTour : ${relatedTours}">
+                    <div class="tour-card">
+                        <img th:if="${relatedTour.images.size() > 0}"
+                             th:src="@{/images/{img}(img=${relatedTour.images[0].imagePath})}"
+                             class="tour-img">
+                        <div class="tour-infos">
+                            <h3 th:text="${relatedTour.tenTour}"></h3>
+                            <p><strong>Mã tour:</strong> <span th:text="${relatedTour.maTour}"></span></p>
+                            <p><strong>Giá từ:</strong> <span th:text="${relatedTour.formattedChiPhi}"></span>/khách</p>
+                            <a th:href="@{/tours/{destination}/{id}(destination=${relatedTour.destination.meta}, id=${relatedTour.id})}" class="tour-button">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer" th:replace="fragments/footer :: footer"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function updateLargeImage(smallImg) {
+        const largeImg = document.getElementById('largeImage');
+        largeImg.src = smallImg.src;
+    }
+</script>
+
+<script th:inline="javascript">
+    const tourId = /*[[${tour.id}]]*/ "0";
+    let availableDates = [];
+    let flatpickrInstance = null;
+
+    if (tourId === "0") {
+        console.error("Invalid Tour ID.");
+        alert("Không thể tải ngày khởi hành.");
+    } else {
+        fetch(`/api/available-dates-detailed?tourId=${tourId}`)
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    availableDates = Array.isArray(data.dates) ? data.dates.map(d => typeof d === "string" ? { date: d } : d) : [];
+                    const today = new Date();
+                    renderDepartureCalendar(availableDates, today.getFullYear(), today.getMonth());
+                    if (availableDates.length === 0) {
+                        alert("Không có ngày khởi hành khả dụng.");
+                    }
+                    if (flatpickrInstance) {
+                        flatpickrInstance.destroy();
+                        initializeDatePicker();
+                    }
+                } else {
+                    alert("Lỗi: " + data.error);
+                }
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+                alert("Lỗi tải ngày khởi hành.");
+            });
+    }
+
+    function initializeDatePicker() {
+        flatpickrInstance = flatpickr("#selectedDate", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            enable: availableDates.map(d => d.date),
+            onDayCreate: function(dObj, dStr, fp, dayElem) {
+                const dateStr = dayElem.dateObj.toISOString().split("T")[0];
+                if (availableDates.some(d => d.date === dateStr)) {
+                    dayElem.classList.add("available-date");
+                    const marker = document.createElement("span");
+                    marker.className = "available-marker";
+                    marker.innerHTML = "●";
+                    dayElem.appendChild(marker);
+                }
+            },
+            onReady: function() {
+                if (!availableDates.length) {
+                    document.getElementById("selectedDate").value = "Không có ngày khởi hành khả dụng";
+                    document.getElementById("selectedDate").disabled = true;
+                }
+            }
+        });
+    }
+
+    document.getElementById("bookingModal").addEventListener("shown.bs.modal", function () {
+        fetch(`/api/available-dates-detailed?tourId=${tourId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    availableDates = Array.isArray(data.dates) ? data.dates : [];
+                    if (flatpickrInstance) flatpickrInstance.destroy();
+                    initializeDatePicker();
+                } else {
+                    alert("Lỗi: " + data.error);
+                }
+            })
+            .catch(error => {
+                alert("Lỗi tải ngày khởi hành.");
+            });
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const selectedDate = document.getElementById("selectedDate").value;
+        const customerName = document.getElementById("customerName").value;
+        const customerEmail = document.getElementById("customerEmail").value;
+        const customerPhone = document.getElementById("customerPhone").value;
+        const numberOfPeople = document.getElementById("numberOfPeople").value;
+
+        if (!selectedDate || !customerName || !customerEmail || !customerPhone || !numberOfPeople) {
+            alert("Vui lòng điền đầy đủ thông tin!");
+            return;
+        }
+
+        const data = { tourId, selectedDate, customerName, customerEmail, customerPhone, numberOfPeople };
+        fetch('/api/save-tour-booking', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert("Đặt tour thành công!");
+                    bootstrap.Modal.getInstance(document.getElementById("bookingModal")).hide();
+                } else {
+                    alert("Lỗi: " + (result.error || "Không rõ lỗi"));
+                }
+            })
+            .catch(error => {
+                alert("Lỗi đặt tour.");
+            });
+    });
+
+    function renderDepartureCalendar(dates, year, month) {
+        const container = document.getElementById("departureCalendar");
+        container.innerHTML = "";
+        const title = document.getElementById("calendarTitle");
+        const monthNames = ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6",
+            "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"];
+        title.innerText = `${monthNames[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1);
+        const startDay = firstDay.getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < startDay; i++) {
+            const emptyCell = document.createElement("div");
+            container.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+            const cell = document.createElement("div");
+            cell.className = "calendar-day";
+            const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const info = dates.find(d => d.date === dateStr);
+
+            const dayNumber = document.createElement("div");
+            dayNumber.className = "day-number";
+            dayNumber.textContent = day;
+            cell.appendChild(dayNumber);
+
+            if (info) {
+                cell.classList.add("available");
+                const dot = document.createElement("div");
+                dot.className = "available-dot";
+                cell.appendChild(dot);
+
+                cell.addEventListener("click", () => {
+                    document.getElementById("selectedDate").value = dateStr;
+                    const modal = new bootstrap.Modal(document.getElementById("bookingModal"));
+                    modal.show();
+                });
+            }
+
+            container.appendChild(cell);
+        }
+    }
+
+    document.getElementById("monthSelector").addEventListener("change", function () {
+        const [year, month] = this.value.split("-").map(Number);
+        renderDepartureCalendar(availableDates, year, month - 1);
+    });
+
+    const today = new Date();
+    document.getElementById("monthSelector").value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+    renderDepartureCalendar(availableDates, today.getFullYear(), today.getMonth());
+</script>
+
+<script>
+    const swiper = new Swiper('.related-tours-swiper', {
+        slidesPerView: 3,
+        spaceBetween: 10,
+        slidesPerGroup: 1,
+        loop: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1, spaceBetween: 10 },
+            768: { slidesPerView: 2, spaceBetween: 10 },
+            1024: { slidesPerView: 3, spaceBetween: 10 },
+        },
+    });
+</script>
+</body>
+</html>

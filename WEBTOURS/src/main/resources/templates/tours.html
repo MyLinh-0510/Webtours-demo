@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Du lịch Việt Nam</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/tour-list.css}">
+    <link rel="stylesheet" th:href="@{/css/tour.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<section class="page-heading" th:if="${destination != null}" th:style="'background-image: url(' + ${defaultImage} + '); background-size: cover; background-position: center;'">
+    <div class="text-box">
+        <h1><span th:text="${destination.name}"></span></h1>
+        <p><span th:text="${destination.description}"></span></p>
+    </div>
+</section>
+<section class="page-heading" th:if="${destination == null}">
+    <div class="text-box">
+        <h1>Điểm đến không tồn tại</h1>
+        <p>Vui lòng chọn một điểm đến khác.</p>
+    </div>
+</section>
+
+<section class="tours">
+    <div class="container" style="display: flex; gap: 20px; padding: 20px;">
+        <!-- Bộ lọc tìm kiếm -->
+        <form method="get" th:action="@{/tours/{destination}(destination=${destination != null ? destination.meta : ''})}">
+            <div class="filter" style="width: 300px; background: #fff; padding: 15px; border-radius: 8px;">
+                <h3>BỘ LỌC TÌM KIẾM</h3>
+
+                <!-- Ngân sách -->
+                <div><strong>Ngân sách:</strong></div>
+                <input type="hidden" name="budget" id="budgetInput" th:value="${selectedBudget}">
+                <button type="button" class="filter-btn" th:classappend="${selectedBudget == 'under2'} ? 'active'" data-value="under2" onclick="setBudget('under2')">Dưới 2 triệu</button>
+                <button type="button" class="filter-btn" th:classappend="${selectedBudget == '2to5'} ? 'active'" data-value="2to5" onclick="setBudget('2to5')">Từ 2 - 5 triệu</button>
+                <button type="button" class="filter-btn" th:classappend="${selectedBudget == 'over5'} ? 'active'" data-value="over5" onclick="setBudget('over5')">Trên 5 triệu</button>
+
+                <!-- Ngày đi -->
+                <div style="margin-top: 15px;"><strong>Ngày đi:</strong></div>
+                <input type="date" name="departureDate" th:value="${selectedDate != null} ? ${#temporals.format(selectedDate, 'yyyy-MM-dd')} : ''">
+
+                <!-- Phương tiện -->
+                <div style="margin-top: 15px;"><strong>Phương tiện:</strong></div>
+                <input type="hidden" name="transport" id="transportInput" th:value="${selectedTransport}">
+                <button type="button" class="transport-btn" th:classappend="${selectedTransport == 'Ô tô'} ? 'active'" data-value="Ô tô" onclick="setTransport('Ô tô')">Ô tô</button>
+                <button type="button" class="transport-btn" th:classappend="${selectedTransport == 'Tàu hỏa'} ? 'active'" data-value="Tàu hỏa" onclick="setTransport('Tàu hỏa')">Tàu hỏa</button>
+                <button type="button" class="transport-btn" th:classappend="${selectedTransport == 'Máy bay'} ? 'active'" data-value="Máy bay" onclick="setTransport('Máy bay')">Máy bay</button>
+
+                <!-- Nút áp dụng -->
+                <div style="margin-top: 15px;">
+                    <button type="submit" style="background-color: #007bff; color: #fff; padding: 8px 12px;">Áp dụng</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Danh sách tour -->
+        <div th:replace="destinations/tours-list :: tour-list(tours=${tours})"></div>
+    </div>
+
+    <!-- Footer đặt trong body -->
+    <div class="footer" th:replace="fragments/footer :: footer"></div>
+</section>
+
+<script>
+    function setBudget(value) {
+        console.log("Setting budget to: " + value);
+        document.getElementById('budgetInput').value = value;
+        // Xóa logic tự động submit
+        // Cập nhật trạng thái active cho button
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.filter-btn[data-value="${value}"]`).classList.add('active');
+    }
+
+    function setTransport(value) {
+        console.log("Setting transport to: " + value);
+        document.getElementById('transportInput').value = value;
+        // Xóa logic tự động submit
+        // Cập nhật trạng thái active cho button
+        document.querySelectorAll('.transport-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.transport-btn[data-value="${value}"]`).classList.add('active');
+    }
+
+    // Xóa validation bắt buộc chọn ngân sách, vì người dùng có thể muốn lọc theo các tiêu chí khác
+    document.querySelector('form').addEventListener('submit', function(event) {
+        const budget = document.getElementById('budgetInput').value;
+        console.log("Budget on submit: " + budget);
+    });
+</script>
+
+<style>
+    /* Thêm style để hiển thị trạng thái đã chọn */
+    .filter-btn.active, .transport-btn.active {
+        background-color: #007bff;
+        color: #fff;
+    }
+</style>
+</body>
+</html>

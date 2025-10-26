@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #f2f2f2;
+}
+.contact-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: gray;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+.contact-container h2 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    box-sizing: border-box;
+    background-color: #fff;
+    color: #333;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+}
+
+.submit-btn {
+    background-color: #f792b5;
+    color: #fff;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #f83e93;
+    transform: translateY(-2px);
+}
+
+.contact-p{
+    background-color: #facadb;
+    color: black;
+    padding: 16px;
+    border-radius: 12px;
+
+}
+
+
+
+/* In ấn */
+@media print {
+    .submit-btn, nav, .header, .footer, .map-section {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        background-color: #fff;
+    }
+
+    .container {
+        width: 100%;
+        box-shadow: none;
+        border: none;
+    }
+}
+
+/* Phần nền background */
+.page-contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background: url('/images/lienhe.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+}
+
+.page-contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Lớp phủ đen mờ */
+}
+.text-box {
+    position: relative;
+    background: rgba(0, 0, 0, 0.6); /* Hộp nền mờ */
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.text-box h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.text-box p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Khung tổng */
+.tour-listing {
+    background-color: #f5f5f5;
+    padding: 30px 0;
+}
+
+.tour-listing .container {
+    display: flex;
+    gap: 30px;
+}

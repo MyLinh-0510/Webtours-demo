@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ecoland</title>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link
+            href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900"
+            rel="stylesheet">
+    <link
+            href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,500i,600,600i,700,700i"
+            rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/open-iconic-bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/animate.css}">
+    <link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+    <link rel="stylesheet" th:href="@{/css/owl.theme.default.min.css}">
+    <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+    <link rel="stylesheet" th:href="@{/css/aos.css}">
+    <link rel="stylesheet" th:href="@{/css/ionicons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/flaticon.css}">
+
+    <link rel="stylesheet" th:href="@{/css/icomoon.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/js/listdes.js}">
+
+    <!-- Thêm jQuery (nếu dùng Bootstrap 4) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Thêm Bootstrap JS -->
+    <script
+            src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+            rel="stylesheet">
+
+</head>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+<div th:replace="fragments/header :: header"></div>
+
+
+<section id="home-section" class="hero">
+    <img src="images/blob-shape-3.svg" class="svg-blob" alt="Colorlib Free Template">
+    <div class="home-slider owl-carousel">
+        <div class="slider-item">
+            <div class="overlay"></div>
+            <div class="container-fluid p-0">
+                <div class="row d-md-flex no-gutters slider-text align-items-center justify-content-end" data-scrollax-parent="true">
+                    <div class="one-third order-md-last">
+                        <div class="img" style="background-image:url('/images/bg_1-1.jpg');">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="bg-primary">
+                            <div class="vr"><span class="pl-3 py-4" style="background-image: url('/images/bg_1-1.jpg');">Nha Trang</span></div>
+                        </div>
+                    </div>
+                    <div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                        <div class="text">
+
+                            <h1 class="mb-4 mt-3">Khám phá du lịch biển Nha Trang</h1>
+                            <p>Là thành phố thuộc tỉnh Khánh Hòa, được biết đến là vùng biển thiên đường bởi sở hữu những bãi biển thơ
+                                mộng, vịnh biển đẹp bậc nhất hành tinh cùng nguồn hải sản tươi ngon, đa dạng.</p>
+
+                            <p><a th:href="@{/tours/nhatrang}" class="btn btn-primary px-5 py-3 mt-3">Tìm hiểu ngay <span class="ion-ios-arrow-forward"></span></a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-item">
+            <div class="overlay"></div>
+            <div class="container-fluid p-0">
+                <div class="row d-flex no-gutters slider-text align-items-center justify-content-end" data-scrollax-parent="true">
+                    <div class="one-third order-md-last">
+                        <div class="img" style="background-image:url('/images/bg_2-2.jpg');">
+                            <div class="overlay"></div>
+                        </div>
+                        <div class="vr"><span class="pl-3 py-4" style="background-image: url('/images/bg_2-2.jpg');">Hội An</span></div>
+                    </div>
+                    <div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                        <div class="text">
+                            <h1 class="mb-4 mt-3">Vi vu phố cổ Hội An</span></h1>
+                            <p>Nằm bên bờ bắc hạ lưu sông Thu Bồn, Hội An mang trong mình vẻ đẹp của một đô thị cổ.
+                                Cách thành phố Đà Nẵng hơn 30 km, cách Huế 122 km.</p>
+
+                            <p><a th:href="@{/tours/danang}" class="btn btn-primary px-5 py-3 mt-3">Tìm hiểu ngay <span class="ion-ios-arrow-forward"></span></a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container">
+        <div class="row justify-content-center pb-0 pb-mb-5 pt-5 pt-md-0">
+            <div class="col-md-12 heading-section ftco-animate">
+                <h2 class="mb-4 index-tittle">Bạn muốn đi đâu?</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="search-wrap-1 ftco-animate p-4">
+                    <form th:action="@{/tours/search}" method="get" class="search-property-1">
+                        <div class="row">
+                            <!-- Điểm đến -->
+                            <div class="col-lg align-items-end">
+                                <div class="form-group">
+                                    <label for="destination">Điểm đến</label>
+                                    <div class="form-field">
+                                        <div class="select-wrap">
+                                            <select name="destination" id="destination" class="form-control">
+                                                <option value="">Chọn điểm đến</option>
+                                                <option th:each="dest : ${destinations}"
+                                                        th:value="${dest.meta}"
+                                                        th:text="${dest.name}"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Ngày Khởi hành -->
+                            <div class="col-lg align-items-end">
+                                <div class="form-group">
+                                    <label for="departureDate">Ngày khởi hành</label>
+                                    <div class="form-field">
+                                        <div class="icon"><span class="ion-ios-calendar"></span></div>
+                                        <input type="date" name="departureDate" id="departureDate" class="form-control" min="2025-04-08">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ngân sách -->
+                            <div class="col-lg align-items-end">
+                                <div class="form-group">
+                                    <label for="budget">Ngân sách</label>
+                                    <div class="form-field">
+                                        <div class="select-wrap">
+                                            <select name="budget" id="budget" class="form-control">
+                                                <option value="">Chọn ngân sách</option>
+                                                <option value="2000000">Dưới 2 triệu</option>
+                                                <option value="5000000">2 - 5 triệu</option>
+                                                <option value="10000000">5 - 10 triệu</option>
+                                                <option value="20000000">Trên 10 triệu</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Nút Tìm kiếm -->
+                            <div class="col-lg align-self-end">
+                                <div class="form-group">
+                                    <div class="form-field">
+                                        <input type="submit" value="Tìm kiếm" class="form-control btn btn-primary">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section ftco-services-2 bg-light" id="services-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <span class="index-tittle">Ecoland</span>
+                <h2 class="mb-4">Trải nghiệm dịch vụ của chúng tôi</h2>
+                <p style="color: black">Chúng tôi cam kết mang đến cho quý khách những trải nghiệm độc đáo và khó quên</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span class="flaticon-gliding"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Đạt chứng chỉ an toàn 5 sao</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span class="flaticon-world"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Địa điểm vui chơi lý tưởng</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span class="flaticon-tour-guide"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Đội ngũ hướng dẫn viên chuyên nghiệp</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services text-center d-block">
+                    <div class="icon justify-content-center align-items-center d-flex"><span class="flaticon-map-of-roads"></span></div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3">Nhiều ưu đãi hấp dẫn</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section " id="destination-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <span class="index-tittle">Find your tour now!</span>
+                <h2 class="mb-4">Các tour ưu đãi</h2>
+                <p style="color: black">Giảm giá cực sâu, đi đâu cũng wow!</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <div class="vr"><span>Sale</span></div>
+                        <a th:href="@{/tours/phuquoc}"><img src="images/destination-1.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price"><span class="old-price mr-2">3.500.000 VND</span>2.000.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/phuquoc}">Trải nghiệm địa điểm vui chơi tuyệt vời tại VinWonders, Phú Quốc</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-1.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <a th:href="@{/tours/danang}"><img src="images/destination-2.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price">1.900.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/danang}">Đắm mình vào khung cảnh hoài niệm của Phố cổ Hội An</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-2.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <a th:href="@{/tours/nhatrang}"><img src="images/destination-3.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price">2.500.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/nhatrang}">Ghé thăm viện hải dương học có 1-0-2 tại thành phố Nha Trang</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-3.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <a th:href="@{/tours/lamdong}"><img src="images/destination-4.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price">4.000.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/lamdong}">Lễ hội hoa 2025 siêu hấp dẫn chỉ có tại Đà Lạt, đặt đi ngại chi</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-4.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <a th:href="@{/tours/sapa}"><img src="images/destination-5.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price">3.500.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/sapa}">Trải nghiệm leo nuis Fansipan mới lạ chỉ có ở Sapa</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-5.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 ftco-animate">
+                <div class="project">
+                    <div class="img">
+                        <a th:href="@{/tours/danang}"><img src="images/destination-6.jpg" class="img-fluid" alt="Colorlib Template"></a>
+                    </div>
+                    <div class="text">
+                        <h4 class="price">2.700.000 VND</h4>
+                        <span>15 Days Tour</span>
+                        <h3><a th:href="@{/tours/danang}">Vi vu giữa thiên nhiên trên chiếc cầu Vàng tại Bà Nà Hills</a></h3>
+                        <div class="star d-flex clearfix">
+                            <div class="mr-auto float-left">
+                                <span class="ion-ios-star text-palevioletred"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                                <span class="ion-ios-star"></span>
+                            </div>
+                            <div class="float-right">
+                                <span class="rate"><a href="#">(120)</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="images/destination-6.jpg" class="icon image-popup d-flex justify-content-center align-items-center">
+                        <span class="icon-expand"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="ftco-section bg-light" id="news-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="index-tittle">The new, interesting news</span>
+                <h2 class="mb-4">Hành Trình Của Chúng Tôi</h2>
+                <p style="color: black">Những câu chuyện, hình ảnh và trải nghiệm tuyệt vời trên từng hành trình khám phá thế giới.</p>
+            </div>
+        </div>
+        <div class="row d-flex">
+            <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+                <div class="blog-entry justify-content-end">
+                    <a th:href="@{/tours/lamdong}" class="block-20" style="background-image: url('/images/our_dalat.jpg');">
+                    </a>
+                    <div class="text float-right d-block">
+                        <div class="d-flex align-items-center pt-2 mb-4 topp">
+                            <div class="one mr-2">
+                                <span class="day">28</span>
+                            </div>
+                            <div class="two">
+                                <span class="yr">2025</span>
+                                <span class="mos">Tháng 3</span>
+                            </div>
+                        </div>
+                        <h3 class="heading"><a th:href="@{/tours/lamdong}">Khám Phá Đà Lạt: Thành Phố Sương Mù Mộng Mơ</a></h3>
+                        <p>Chuyến đi đầy cảm xúc đến Đà Lạt với cảnh quan thơ mộng, thời tiết dịu nhẹ và những điểm check-in đẹp mê hồn.</p>
+                        <div class="d-flex align-items-center mt-4 meta">
+                            <p class="mb-0"><a th:href="@{/tours/lamdong}" class="index-button text-white">Xem thêm <span class="ion-ios-arrow-round-forward"></span></a></p>
+                            <p class="ml-auto mb-0">
+                                <a href="#" class="mr-2">Admin</a>
+                                <a href="#" class="meta-chat"><span class="icon-chat"></span> 5</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+                <div class="blog-entry justify-content-end">
+                    <a th:href="@{/tours/phuquoc}" class="block-20" style="background-image: url('/images/our_phuquoc.jpg');">
+                    </a>
+                    <div class="text float-right d-block">
+                        <div class="d-flex align-items-center pt-2 mb-4 topp">
+                            <div class="one mr-2">
+                                <span class="day">15</span>
+                            </div>
+                            <div class="two">
+                                <span class="yr">2025</span>
+                                <span class="mos">Tháng 2</span>
+                            </div>
+                        </div>
+                        <h3 class="heading"><a th:href="@{/tours/phuquoc}">Hành Trình Khám Phá Phú Quốc</a></h3>
+                        <p>Trải nghiệm biển xanh, cát trắng, nắng vàng và những món ăn hải sản tươi ngon tại hòn đảo ngọc Phú Quốc.</p>
+                        <div class="d-flex align-items-center mt-4 meta">
+
+                            <p class="mb-0"><a th:href="@{/tours/phuquoc}" class="index-button text-white">Xem thêm <span class="ion-ios-arrow-round-forward"></span></a></p>
+                            <p class="ml-auto mb-0">
+                                <a href="#" class="mr-2">Admin</a>
+                                <a href="#" class="meta-chat"><span class="icon-chat"></span> 7</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 d-flex ftco-animate">
+                <div class="blog-entry">
+                    <a th:href="@{/tours/sapa}" class="block-20" style="background-image: url('/images/our_sapa.jpg');">
+                    </a>
+                    <div class="text float-right d-block">
+                        <div class="d-flex align-items-center pt-2 mb-4 topp">
+                            <div class="one mr-2">
+                                <span class="day">02</span>
+                            </div>
+                            <div class="two">
+                                <span class="yr">2025</span>
+                                <span class="mos">Tháng 1</span>
+                            </div>
+                        </div>
+                        <h3 class="heading"><a th:href="@{/tours/sapa}">Chinh Phục Đỉnh Fansipan - Nóc Nhà Đông Dương</a></h3>
+                        <p>Một hành trình đầy thử thách nhưng cực kỳ đáng nhớ khi đặt chân lên đỉnh núi cao nhất Việt Nam.</p>
+                        <div class="d-flex align-items-center mt-4 meta">
+                            <p class="mb-0"><a th:href="@{/tours/sapa}" class="index-button text-white">Xem thêm <span class="ion-ios-arrow-round-forward"></span></a></p>
+
+                            <p class="ml-auto mb-0">
+                                <a href="#" class="mr-2">Admin</a>
+                                <a href="#" class="meta-chat"><span class="icon-chat"></span> 4</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+
+
+<!-- loader -->
+<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+<script src="js/jquery.min.js"></script> <!-- jQuery phải trước -->
+<script src="js/owl.carousel.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $('.home-slider').owlCarousel({
+            items: 1,
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 10000,
+            animateOut: 'fadeOut',
+            animateIn: 'fadeIn',
+            smartSpeed: 1000
+        });
+    });
+</script>
+
+</body>
+</html>

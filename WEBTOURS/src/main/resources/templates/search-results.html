@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả tìm kiếm tour - Webtours</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/tour-list.css}">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .tour-container {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tour-card {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tour-img {
+            width: 45%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tour-info {
+            padding: 20px;
+            width: 55%;
+        }
+
+        .tour-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tour-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .tour-price {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .tour-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tour-button:hover {
+            background-color: #0056b3;
+            text-decoration: none;
+            color: white;
+        }
+
+        .tour-button a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .tour-card {
+                flex-direction: column;
+            }
+
+            .tour-img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .tour-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<div class="container mt-5 text-center">
+    <!-- Hiển thị thông báo lỗi -->
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <!-- Hiển thị danh sách tour -->
+    <div th:if="${tours != null and !tours.isEmpty()}">
+        <h1>Kết quả tìm kiếm</h1>
+        <h2 class="mb-4">Các tour phù hợp</h2>
+        <div class="tour-container">
+            <div class="tour-card" th:each="tour : ${tours}">
+                <!-- Hiển thị ảnh chính (is_main_image = TRUE) -->
+                <img th:if="${tour.images != null and #lists.size(tour.images) > 0}"
+                     th:src="@{'/images/' + ${tour.images[0].imagePath}}"
+                     class="tour-img"
+                     alt="Hình ảnh tour"
+                     onError="this.onerror=null; this.src='/images/default-tour.jpg';" />
+                <img th:unless="${tour.images != null and #lists.size(tour.images) > 0}"
+                     src="/images/default-tour.jpg"
+                     class="tour-img"
+                     alt="Hình ảnh mặc định" />
+                <div class="tour-info">
+                    <h3 class="tour-title" th:text="${tour.tenTour ?: 'Không có tên tour'}"></h3>
+                    <p><strong>Mã tour:</strong> <span th:text="${tour.maTour ?: 'N/A'}"></span></p>
+                    <p><strong>Ngày khởi hành:</strong> <span th:text="${tour.ngayKhoiHanh ?: 'N/A'}"></span></p>
+                    <p><strong>Khởi hành:</strong> <span th:text="${tour.diemXuatPhat ?: 'N/A'}"></span></p>
+                    <p><strong>Thời gian:</strong> <span th:text="${tour.thoiGian ?: 'N/A'}"></span></p>
+                    <p><strong>Phương tiện:</strong> <span th:text="${tour.phuongTien ?: 'N/A'}"></span></p>
+                    <p class="tour-price">
+                        <strong>Giá từ:</strong>
+                        <span th:text="${tour.formattedChiPhi ?: 'N/A'}"></span>
+                        /khách
+                    </p>
+                    <button class="tour-button">
+                        <a th:href="@{/tours/{destination}/{id}(destination=${tour.destination != null ? tour.destination.meta : 'unknown'}, id=${tour.id})}">Xem chi tiết</a>
+                    </button>
+                </div>
+            </div>
+            <a href="/" class="tour-button">Quay lại danh sách tour</a>
+
+        </div>
+    </div>
+
+    <!-- Hiển thị thông báo khi không có tour -->
+    <div th:if="${tours == null or tours.isEmpty() and error == null}" style="text-align: center; margin-top: 20px;">
+        <p>Không tìm thấy tour nào phù hợp.</p>
+    </div>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
